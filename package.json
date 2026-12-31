@@ -1,0 +1,44 @@
+{
+  "name": "kriti-food-coupons",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "KRITI 2027 digital food coupon and daily attendance verification app built with React, Vite, Vercel Functions, and Supabase.",
+  "license": "MIT",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "seed:generate": "node scripts/import-delegates.mjs",
+    "seed:organisers": "node scripts/generate-organisers-seed.mjs",
+    "build:reference": "node scripts/generate-project-reference.cjs"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.49.4",
+    "exceljs": "^4.4.0",
+    "html5-qrcode": "^2.3.8",
+    "lucide-react": "^0.475.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "react-router-dom": "^7.4.0",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.0.17",
+    "@types/node": "^22.13.14",
+    "@types/react": "^19.0.12",
+    "@types/react-dom": "^19.0.4",
+    "@vercel/node": "^4.0.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "tailwindcss": "^4.0.17",
+    "typescript": "^5.7.3",
+    "vite": "^6.2.4",
+    "vitest": "^3.1.1"
+  },
+  "engines": {
+    "node": ">=20.11.0"
+  }
+}

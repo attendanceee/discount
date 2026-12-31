@@ -1,0 +1,35 @@
+/* Design tokens extracted from https://kritikmc.com ("Old Stone. New Blood.") */
+@theme {
+  --color-abyssal: #0f0f0f;
+  --color-inset: #141414;
+  --color-surface: #161616;
+  --color-code: #1a1a1a;
+  --color-charcoal: #2a2a2a;
+  --color-edge: #55534f;
+  --color-ephemeral: #7e7c77;
+  --color-dim: #aaa497;
+  --color-chalk: #d4cdbc;
+  --color-paper: #faf6ec;
+
+  --color-rust: #bd2826;
+  --color-rust-press: #ab2422;
+  --color-rust-text: #e5483c;
+  --color-vein-core: #d9372b;
+  --color-vein-tail: #e5584a;
+  --color-vein-mid: #f39a8c;
+
+  --color-gold: #c9a04a;
+  --color-gold-bright: #e8c876;
+  --color-gold-dim: #8a7339;
+
+  --color-success: #4f9d69;
+  --color-success-bright: #6cc48b;
+  --color-warning: #c98a3c;
+
+  --font-display: "Barlow Condensed", system-ui, sans-serif;
+  --font-sans: "Barlow", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --ease-draft: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}

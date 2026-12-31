@@ -1,0 +1,114 @@
+@import "tailwindcss";
+@import "./tokens.css";
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    min-height: 100dvh;
+    overflow-x: clip;
+    -webkit-text-size-adjust: 100%;
+    background-color: var(--color-abyssal);
+    color: var(--color-chalk);
+    font-family: var(--font-sans);
+  }
+
+  button,
+  a {
+    touch-action: manipulation;
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    border-radius: 0;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 2px;
+  }
+}
+
+.kriti-plate {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-charcoal);
+}
+
+.kriti-hairline {
+  border-color: var(--color-charcoal);
+}
+
+.kriti-label {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.kriti-scan-grid {
+  background-image:
+    linear-gradient(to right, rgba(42, 42, 42, 0.22) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(42, 42, 42, 0.22) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+@keyframes kriti-scan-sweep {
+  0% {
+    top: 0%;
+    opacity: 0.35;
+  }
+  15% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    top: calc(100% - 2px);
+    opacity: 0.35;
+  }
+}
+
+.kriti-scan-line {
+  animation: kriti-scan-sweep 2.1s var(--ease-draft) infinite alternate;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kriti-scan-line {
+    animation: none;
+    top: 50%;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* Force html5-qrcode internal video element to fill dark UPI viewfinder cleanly */
+#kriti-qr-reader {
+  position: relative !important;
+  width: 100% !important;
+  height: 100% !important;
+  border: none !important;
+  background: #000 !important;
+}
+
+#kriti-qr-reader video {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+}
+
+#kriti-qr-reader__dashboard_section,
+#kriti-qr-reader__header_message,
+#kriti-qr-reader img[alt="Info icon"] {
+  display: none !important;
+}
