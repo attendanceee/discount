@@ -1,0 +1,25 @@
+# Local planning & private delegate data (NEVER commit!)
+implementation_plan.md
+input/*
+!input/.gitkeep
+output/
+supabase/seed/
+*.xlsx
+*.xls
+*.csv
+
+# Environment variables & secrets
+.env
+.env.*
+!.env.example
+
+# Dependencies & build output
+node_modules/
+dist/
+dist-ssr/
+.vercel/
+coverage/
+playwright-report/
+test-results/
+*.log
+.DS_Store
