@@ -24,7 +24,39 @@ export function App() {
     return <LoginPage />;
   }
 
-  if (error || !profile || !profile.is_active || profile.role === 'pending') {
+  if (error) {
+    return (
+      <div className="kriti-scan-grid flex min-h-[100dvh] flex-col items-center justify-center bg-abyssal px-4 py-10">
+        <div className="w-full max-w-md border border-rust/70 bg-surface p-6 text-center sm:p-8">
+          <p className="font-mono text-[11px] tracking-[0.14em] text-rust-text uppercase">
+            Profile Load Error
+          </p>
+          <p className="mt-3 text-sm text-paper">{error}</p>
+          <p className="mt-2 font-mono text-[11px] text-dim">
+            Signed in as <span className="break-all text-chalk">{session.user.email ?? 'Unknown'}</span>
+          </p>
+          <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+            <button
+              type="button"
+              onClick={() => void refreshProfile()}
+              className="min-h-11 flex-1 cursor-pointer border border-edge bg-inset px-4 font-mono text-xs tracking-[0.1em] text-paper uppercase hover:border-gold"
+            >
+              Retry
+            </button>
+            <button
+              type="button"
+              onClick={() => void signOut()}
+              className="min-h-11 flex-1 cursor-pointer bg-rust px-4 font-mono text-xs tracking-[0.1em] text-paper uppercase hover:bg-rust-press"
+            >
+              Sign Out
+            </button>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (!profile || !profile.is_active || profile.role === 'pending') {
     return (
       <PendingAccessPage
         email={session.user.email ?? 'Unknown account'}

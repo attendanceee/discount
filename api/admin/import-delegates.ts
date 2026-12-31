@@ -79,13 +79,29 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     batchNums.set(row.numeric_id, row.ref);
   }
 
-  // Load existing minimal keys for diff & cross-prefix collision check
-  const { data: existingRows, error: fetchErr } = await admin
-    .from('delegates')
-    .select('ref, numeric_id, name');
+  // Load ALL existing minimal keys in 1,000-row pages (bypasses PostgREST default 1,000-row cap)
+  const existingRows: Array<{ ref: string; numeric_id: string; name: string }> = [];
+  const PAGE_SIZE = 1000;
+  let offset = 0;
 
-  if (fetchErr) {
-    return res.status(500).json({ error: 'Failed to read existing delegates.' });
+  while (true) {
+    const { data: page, error: fetchErr } = await admin
+      .from('delegates')
+      .select('ref, numeric_id, name')
+      .order('id', { ascending: true })
+      .range(offset, offset + PAGE_SIZE - 1);
+
+    if (fetchErr) {
+      return res.status(500).json({
+        error: `Failed to read existing delegates (${fetchErr.code || 'unknown'}).`,
+      });
+    }
+
+    const batch = (page ?? []) as Array<{ ref: string; numeric_id: string; name: string }>;
+    existingRows.push(...batch);
+    if (batch.length < PAGE_SIZE) break;
+    offset += PAGE_SIZE;
+    if (offset >= 50000) break;
   }
 
   const existingByRef = new Map<string, { numeric_id: string; name: string }>();
@@ -151,7 +167,9 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       .upsert(slice, { onConflict: 'ref', ignoreDuplicates: false });
 
     if (upsertErr) {
-      return res.status(500).json({ error: 'Database upsert failed during import.' });
+      return res.status(500).json({
+        error: `Database upsert failed during import (${upsertErr.code || 'unknown'}).`,
+      });
     }
   }
 

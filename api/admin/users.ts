@@ -74,7 +74,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     ]);
 
     if (profilesRes.error || allowlistRes.error) {
-      return res.status(500).json({ error: 'Failed to load staff directory.' });
+      const code = profilesRes.error?.code || allowlistRes.error?.code || 'unknown';
+      return res.status(500).json({ error: `Failed to load staff directory (${code}).` });
     }
 
     return res.status(200).json({
@@ -113,10 +114,16 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
         .maybeSingle();
 
       if (existingProfile && existingProfile.auth_provider === 'google') {
-        await admin
+        const { error: promoteErr } = await admin
           .from('profiles')
           .update({ role, is_active: true, display_name: displayName })
           .eq('id', existingProfile.id);
+
+        if (promoteErr) {
+          return res.status(500).json({
+            error: `Allowlist saved, but failed to promote existing user (${promoteErr.code || 'unknown'}).`,
+          });
+        }
       }
 
       return res.status(201).json({ status: 'OK', mode: 'add_allowlist' });
@@ -170,7 +177,9 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
     if (profileErr) {
       await admin.auth.admin.deleteUser(created.user.id).catch(() => undefined);
-      return res.status(500).json({ error: 'Failed to provision staff profile.' });
+      return res.status(500).json({
+        error: `Failed to provision staff profile (${profileErr.code || 'unknown'}).`,
+      });
     }
 
     return res.status(201).json({

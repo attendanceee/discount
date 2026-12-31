@@ -13,9 +13,10 @@ Follow these **7 steps in order**. Everything runs in your web browser — **no 
 ## Step 2 — Check Supabase Tables (Auto-Synced from GitHub)
 1. Open **Supabase Dashboard** → select your project.
 2. Go to **Database → Migrations** (or **Integrations → GitHub**).
-3. Confirm **both** migrations show **Applied**:
+3. Confirm **all 3** migrations show **Applied**:
    - [ ] `20261231170000_initial_schema.sql`
    - [ ] `20261231181000_add_korg_prefix.sql`
+   - [ ] `20261231191000_explicit_grants.sql`
    *(If not auto-applied yet, paste each file in **SQL Editor → New query** in that exact order and click **Run**.)*
 4. Check **Table Editor** has: `profiles`, `staff_allowlist`, `delegates`, `app_settings`, `token_claims`, `lookup_audit_logs`.
 

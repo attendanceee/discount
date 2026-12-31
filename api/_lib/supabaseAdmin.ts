@@ -15,12 +15,29 @@ export interface VerifiedAdmin {
   display_name: string;
 }
 
+function detectAnonJwtRole(key: string): boolean {
+  const parts = key.split('.');
+  if (parts.length !== 3) return false;
+  try {
+    const payload = JSON.parse(Buffer.from(parts[1], 'base64url').toString('utf8')) as { role?: unknown };
+    return payload.role === 'anon';
+  } catch {
+    return false;
+  }
+}
+
 export function getAdminClient(): SupabaseClient {
   const url = process.env.SUPABASE_URL || process.env.VITE_SUPABASE_URL;
   const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
 
   if (!url || !serviceRoleKey) {
     throw new Error('Server is missing SUPABASE_URL or SUPABASE_SERVICE_ROLE_KEY.');
+  }
+
+  if (detectAnonJwtRole(serviceRoleKey)) {
+    throw new Error(
+      'Server misconfiguration: SUPABASE_SERVICE_ROLE_KEY is set to the public anon key instead of service_role.',
+    );
   }
 
   return createClient(url, serviceRoleKey, {
@@ -73,7 +90,14 @@ export async function requireAdmin(
     .eq('id', userData.user.id)
     .maybeSingle();
 
-  if (profErr || !profile || !profile.is_active || profile.role !== 'admin') {
+  if (profErr) {
+    res.status(500).json({
+      error: `Database error reading admin profile (${profErr.code || 'unknown'}). Check Supabase grants and SUPABASE_SERVICE_ROLE_KEY.`,
+    });
+    return null;
+  }
+
+  if (!profile || !profile.is_active || profile.role !== 'admin') {
     res.status(403).json({ error: 'Admin access required.' });
     return null;
   }

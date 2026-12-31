@@ -156,9 +156,9 @@
 ### `api/_lib/supabaseAdmin.ts`
 - L4: `const STAFF_EMAIL_DOMAIN`
 - L12: `interface VerifiedAdmin`
-- L18: `function getAdminClient`
-- L35: `function usernameToSyntheticEmail`
-- L40: `async function requireAdmin`
+- L29: `function getAdminClient`
+- L52: `function usernameToSyntheticEmail`
+- L57: `async function requireAdmin`
 
 ### `api/admin/import-delegates.ts`
 - L39: `async function handler`
@@ -245,3 +245,5 @@
 ### `supabase/migrations/20261231181000_add_korg_prefix.sql`
 - L34: `FUNCTION public.parse_delegate_input`
 - L74: `FUNCTION public.admin_dashboard_stats`
+
+### `supabase/migrations/20261231191000_explicit_grants.sql`

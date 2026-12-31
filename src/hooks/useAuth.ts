@@ -26,7 +26,7 @@ export function useAuth(): AuthState {
       .maybeSingle();
 
     if (profErr) {
-      setError('Could not load account profile.');
+      setError(`Could not load account profile (${profErr.code || 'network_error'}).`);
       setProfile(null);
       return;
     }
@@ -73,10 +73,14 @@ export function useAuth(): AuthState {
     const { data: sub } = supabase.auth.onAuthStateChange((_event, nextSession) => {
       setSession(nextSession);
       if (nextSession?.user) {
-        setLoading(true);
-        loadProfile(nextSession.user.id).finally(() => {
-          if (mounted) setLoading(false);
-        });
+        const uid = nextSession.user.id;
+        // Defer DB query out of the auth callback to avoid supabase-js v2 auth-lock contention
+        window.setTimeout(() => {
+          if (!mounted) return;
+          loadProfile(uid).finally(() => {
+            if (mounted) setLoading(false);
+          });
+        }, 0);
       } else {
         setProfile(null);
         setLoading(false);

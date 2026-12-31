@@ -29,7 +29,7 @@ Because your repo is connected to Supabase:
 
 1. Open your **Supabase Dashboard** → select your project.
 2. Go to **Database** → **Migrations** (or **Integrations** → **GitHub**).
-3. Confirm both `20261231170000_initial_schema.sql` and `20261231181000_add_korg_prefix.sql` show as **Applied**.
+3. Confirm all 3 migrations (`20261231170000_initial_schema.sql`, `20261231181000_add_korg_prefix.sql`, and `20261231191000_explicit_grants.sql`) show as **Applied**.
 4. Open **Table Editor** and confirm these tables exist:
    - `profiles`
    - `staff_allowlist`
